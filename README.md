@@ -76,6 +76,7 @@ Times are UTC. "Took" runs from the prompt to the pull request being ready for r
 | 39 | 12 Nov 23:53 | [#49](https://github.com/piabrota/room/pull/49) what #48 hid, and a new Nash, by Fable 5.2 with a subagent: the universe simulator and its chart stood behind the overview's camera and now stand against the left wall, in the overview and in the fabric shot; the Goodreads books sat under the shelf shot's frame and now stand on the top shelf; Nash has a body built in code (one skinned mesh, 33 bones, fur with a sheen, eyes that are slits by day and round by night, `src/catbody.js`), walks on planted feet, wanders at random instead of touring his perches, leaps on parabolas under gravity that a cat can do (at most 1.5 m up and 5.4 m/s, so the top of the bookcase is no longer his), and sleeps curled up; `just cat` watches him | 3 h |
 | 40 | 13 Nov 00:28 | [#51](https://github.com/piabrota/room/pull/51) the room's load, by Fable 5.2 with a subagent, with no picture or model re-encoded: the page preloads its code, its fonts and the first frame's pictures, small colours first (`src/first.js`); every file of `public/` is asked for with its hash, so the host can keep it for good and a second visit makes 2 requests where it made 24 to 49 (`src/files.js`); Brotli and gzip copies made by the build; the shaders compiled once, behind the cover (95 programs to 58); the furniture in order of sight; the chart's stroke in a worker; a load budget in `just check` (`scripts/budget.mjs`); stills the same before and after | 3 h |
 | 41 | 12 Nov 16:32 | [#47](https://github.com/piabrota/room/pull/47) LOFI hides the room's overlays too: on the ▲ grid map (grid.piabrota.art, or the grid shot), the LOFI button set `?lofi` but the map stayed over the page, since the LOFI styles hid the canvas and the buttons and not the map, the lock or the live window | 30 min |
+| 42 | 7 Dec 01:43 | [#59](https://github.com/piabrota/room/pull/59) the square WW3 benchmark chart on the fabric wall | 7 min |
 
 **1.** [`PROMPT_1.txt`](prompts/PROMPT_1.txt)
 
@@ -489,6 +490,17 @@ user> 'https://github.com/piabrota/room/pull/47 fix this'
 
 "broken" was read as what a visitor sees: on the map, LOFI is lit and the address says `?lofi`,
 but the map still covers the page.
+
+**42.**
+
+```text
+update piabrota/room with this image, the square one, plot into the wall
+I mean the ww3-gpu square should be clickable, interactive
+like the entire screen
+so when users hover on each of the bars
+there is metadata ready to be displayed to the user
+choose a better position for the square
+```
 
 The address of the reference room is left out of the prompts: this repository credits Felix
 Rieseberg by name and links none of his pages ([`AGENTS.md`](AGENTS.md), invariant 2).

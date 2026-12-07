@@ -476,9 +476,26 @@ export const catalogue = {
 // ── the fabric: piabrota's projects, framed on the left wall ──
 // `glyph` is the project's mark, typed (its drawing lives in its own
 // repository); `lane` picks the colour.
+export const benchmark = {
+  title: '24-hour wave forecast',
+  setup: '241 × 41 at 0.25° · first member, 8 m/s wind',
+  machine: 'Intel Core i9-14900 · NVIDIA RTX 4090 · shared workstation',
+  metric: 'Median ww3_shel wall time across three runs',
+  equality: 'Common numeric output fields matched across all four builds. Full ensemble and strict matrix regtests pending.',
+  close: 'Close',
+  reportLabel: 'Benchmark report',
+  report: 'https://github.com/h0ffmann/ww3-gpu/blob/3ec0bd9/docs/log/2026-12-06-quarter-degree-24h-cuda-spot.md',
+  builds: [
+    { name: 'NOAA Fortran', workers: '32 OpenMP threads', median: 75.020, runs: [74.789, 76.356, 75.020] },
+    { name: 'MetOcean 7.14', workers: '32 MPI ranks', median: 136.990, runs: [132.210, 141.070, 136.990] },
+    { name: 'Kokkos OpenMP', workers: '32 host threads', median: 42.630, runs: [42.630, 41.990, 43.280] },
+    { name: 'Kokkos CUDA', workers: 'Resident on one RTX 4090', median: 6.020, runs: [6.020, 6.240, 5.980] },
+  ],
+};
+
 export const projects = [
   { id: 'mu',        glyph: 'む',   lane: 'company', line: 'the company chart',             url: 'https://github.com/piabrota/mu' },
-  { id: 'dojo',      glyph: '道場', lane: 'company', line: 'the umbrella of the projects',   url: 'https://github.com/piabrota/dojo' },
+  { id: 'dojo',      glyph: '道場', lane: 'company', line: 'the umbrella of the projects',   url: 'https://github.com/piabrota/dojo', position: { y: 2.18, z: -1.08 } },
   { id: 'pirsig',    glyph: '無',   lane: 'write',   line: 'a second brain',                url: 'https://github.com/piabrota/pirsig' },
   { id: 'gramatico', glyph: 'G',    lane: 'write',   line: 'Portuguese that reads once',    url: 'https://github.com/piabrota/gramatico' },
   { id: 'alerts',    glyph: '≋',    lane: 'host',    line: 'alerts from official sources',  url: 'https://github.com/piabrota/alerts' },
@@ -1033,8 +1050,14 @@ export const hotspots = [
   { name: 'simulator_board', label: simulator.board.label, hint: simulator.board.hint, action: 'link', value: simulator.homage.url, group: 'inspiration' },
   ...projects.map((p) => ({
     name: `frame_${p.id}`, label: p.id, hint: p.line, action: 'link', value: p.url, group: 'projects',
-    art: { kind: 'frame', glyph: p.glyph, color: theme.lanes[p.lane] },
+    art: { kind: 'frame', glyph: p.glyph, color: theme.lanes[p.lane], position: p.position },
   })),
+  {
+    name: 'frame_ww3_benchmark', label: 'ww3-gpu', hint: 'Open the interactive 24-hour benchmark',
+    action: 'benchmark',
+    group: 'benchmarks',
+    art: { kind: 'frame', print: { image: '/textures/ww3-gpu-24h-benchmark.png', y: 2.0, z: 0.81, size: 0.62 } },
+  },
   ...bots.map((b) => ({
     name: `bot_${b.id}`, label: b.name, hint: b.role, action: 'link', value: b.url, group: 'bots',
     art: { kind: 'bot', color: b.color },

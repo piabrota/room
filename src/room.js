@@ -561,10 +561,25 @@ function placeholderRoom() {
   // ── the fabric wall: one framed print per project ──
   art('frame').forEach((h, i) => {
     const col = i % 4, row = Math.floor(i / 4);
-    const z = 1.43 - col * 0.62, y = 2.0 - row * 0.66;
+    const print = h.art.print;
+    const position = print ?? h.art.position;
+    const z = position?.z ?? 1.43 - col * 0.62, y = position?.y ?? 2.0 - row * 0.66;
+    const w = print?.size ?? 0.42, height = print?.size ?? 0.52;
     const frame = named(h.name); frame.position.set(-2.985, y, z); frame.rotation.y = Math.PI / 2;
-    mesh('', new THREE.BoxGeometry(0.46, 0.56, 0.025), std('#1c1512', { roughness: 0.45 }), [0, 0, 0.012], frame);
-    const pic = mesh('', new THREE.PlaneGeometry(0.42, 0.52), new THREE.MeshStandardMaterial({ map: frameArt({ glyph: h.art.glyph, title: h.label, line: h.hint, color: h.art.color, theme }), roughness: 0.5 }), [0, 0, 0.026], frame);
+    mesh('', new THREE.BoxGeometry(w + 0.04, height + 0.04, 0.025), std('#1c1512', { roughness: 0.45 }), [0, 0, 0.012], frame);
+    let face;
+    if (print) {
+      const map = new THREE.Texture(pixel('diff'));
+      map.colorSpace = THREE.SRGBColorSpace;
+      map.anisotropy = anisotropy;
+      map.needsUpdate = true;
+      whenLoaded(image(print.image), (img) => { map.dispose(); map.image = img; map.needsUpdate = true; });
+      face = new THREE.MeshBasicMaterial({ map, toneMapped: false });
+    } else {
+      const map = frameArt({ glyph: h.art.glyph, title: h.label, line: h.hint, color: h.art.color, theme });
+      face = new THREE.MeshStandardMaterial({ map, roughness: 0.5 });
+    }
+    const pic = mesh('', new THREE.PlaneGeometry(w, height), face, [0, 0, 0.026], frame);
     pic.castShadow = false;
   });
 
