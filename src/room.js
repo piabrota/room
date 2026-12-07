@@ -562,7 +562,8 @@ function placeholderRoom() {
   art('frame').forEach((h, i) => {
     const col = i % 4, row = Math.floor(i / 4);
     const print = h.art.print;
-    const z = print?.z ?? 1.43 - col * 0.62, y = print?.y ?? 2.0 - row * 0.66;
+    const position = print ?? h.art.position;
+    const z = position?.z ?? 1.43 - col * 0.62, y = position?.y ?? 2.0 - row * 0.66;
     const w = print?.size ?? 0.42, height = print?.size ?? 0.52;
     const frame = named(h.name); frame.position.set(-2.985, y, z); frame.rotation.y = Math.PI / 2;
     mesh('', new THREE.BoxGeometry(w + 0.04, height + 0.04, 0.025), std('#1c1512', { roughness: 0.45 }), [0, 0, 0.012], frame);

@@ -53,7 +53,7 @@ test (`scripts/check.mjs`); the rest is on the reviewer.
    `playlist` (opens the Spotify player of invariant 1), `door` (the lock's keypad, `src/lock.js`;
    the open door shuts on a click), `cat` (Nash stops, looks at you and meows), `credits` (opens
    the credits card of invariant 2), `splash` (bursts the water balloon over the aquarium,
-   `src/splash.js`), `simulate` (the universe simulator tunes its next world, `src/simulator.js`); a new action is added to `src/app.js` and to the check
+   `src/splash.js`), `simulate` (the universe simulator tunes its next world, `src/simulator.js`), or `benchmark` (the full-screen benchmark chart, `src/benchmark.js`); a new action is added to `src/app.js` and to the check
    together. The VCR's keys are not hotspots: each key of `config.deck.keys` does one of `eject`,
    `rew`, `play`, `ff`, `stop`, `rec` (`src/app.js`), says so on hover, and has the same letter on
    the keyboard; a new one is added to `src/app.js` and to the check together.

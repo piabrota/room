@@ -495,6 +495,11 @@ but the map still covers the page.
 
 ```text
 update piabrota/room with this image, the square one, plot into the wall
+I mean the ww3-gpu square should be clickable, interactive
+like the entire screen
+so when users hover on each of the bars
+there is metadata ready to be displayed to the user
+choose a better position for the square
 ```
 
 The address of the reference room is left out of the prompts: this repository credits Felix

@@ -16,6 +16,7 @@ import { pick } from './quality.js';
 import { createLock } from './lock.js';
 import { createCat } from './cat.js';
 import { buildNav } from './catnav.js';
+import { createBenchmark } from './benchmark.js';
 import { createCredits } from './creditscard.js';
 import { isDay, firstFiles, quickFiles, arrived as picturesIn } from './first.js';
 
@@ -67,6 +68,7 @@ const redrawShadows = () => { renderer.shadowMap.needsUpdate = true; };
 
 // ── camera shot buttons, number keys, arrows and swipes ──
 const nav = document.getElementById('shots');
+const benchmark = createBenchmark(config.benchmark);
 // the credits: the button at the end of the shots' row and its card; the plate on the wall opens it too
 const credits = createCredits(document.getElementById('credits'), document.getElementById('credits-card'), config.credits);
 if (config.credits) nav.dataset.reserve = config.credits.button; // the row keeps the button's place free (src/style.css)
@@ -91,7 +93,7 @@ rig.onChange((n) => nav.querySelectorAll('button').forEach((b) => {
   if (b.dataset.shot === n && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }));
 addEventListener('keydown', (e) => {
-  if (paused || e.metaKey || e.ctrlKey || e.altKey) return; // LOFI is showing, or a browser shortcut
+  if (benchmark.open || paused || e.metaKey || e.ctrlKey || e.altKey) return; // LOFI is showing, or a browser shortcut
   if (e.target instanceof HTMLInputElement) return; // typing in a form (the door's email) never moves the camera
   const i = e.key === '0' ? 9 : Number(e.key) - 1; if (rig.names[i]) rig.go(rig.names[i]); // 1..9, and 0 for the tenth
   if (e.key === 'Escape') { player?.close(); lock?.close(); credits.close(); rig.go(config.startShot); }
@@ -264,6 +266,7 @@ for (const h of config.hotspots) {
     onClick: (hit) => {
       audio.play(config.sfx.click);
       if (h.action === 'shot') rig.go(h.value);
+      if (h.action === 'benchmark') benchmark.showModal();
       if (h.action === 'link') window.open(h.value, '_blank', 'noopener');
       if (h.action === 'sfx') audio.play(config.sfx[h.value]);
       if (h.action === 'toggleLamp') { room.lamp.intensity = room.lamp.intensity ? 0 : (room.lamp.userData.full ?? lampOn); redrawShadows(); }

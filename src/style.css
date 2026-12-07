@@ -311,3 +311,22 @@ body.guarded #lock .gate input { -webkit-user-select: text; user-select: text; }
 #window-live { white-space: nowrap; }
 #live-credit { align-self: flex-end; color: var(--dim); font-size: 11px; text-decoration: none; }
 #live-credit:hover { color: var(--accent-text); }
+
+/* The chart uses the dialog top layer so the room stays behind it on every screen. */
+.benchmark { box-sizing: border-box; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: clamp(16px, 4vw, 48px); border: 0; background: #090f16; color: #ecf6f7;
+  font: 400 1rem/1.5 var(--mono); overflow: auto; }
+.benchmark-panel { max-width: 880px; margin: 0 auto; }
+.benchmark header { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+.benchmark h2 { margin: 0; font: 400 clamp(1.8rem, 5vw, 3.4rem)/1.1 var(--title); }
+.benchmark p { margin: .5em 0; color: #a7bbc6; }
+.benchmark-bars { display: grid; gap: 8px; margin-top: 20px; }
+.benchmark-bar { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; width: 100%;
+  text-align: left; padding: 8px 12px; font: inherit; color: inherit; background: #13212b; border: 1px solid #314452; }
+.benchmark-bar[aria-pressed="true"], .benchmark-bar:focus-visible { outline: 2px solid #ffc266; outline-offset: 2px; }
+.benchmark-track { grid-column: 1 / -1; display: block; height: 12px; }
+.benchmark-fill { display: block; height: 100%; background: #89a5b5; }
+.benchmark-bar:nth-child(3) .benchmark-fill { background: #55c8fb; }
+.benchmark-bar:nth-child(4) .benchmark-fill { background: #ffc266; }
+.benchmark .benchmark-detail { min-height: 3em; color: #ffc266; }
+.benchmark a { color: #55c8fb; }
