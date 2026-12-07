@@ -1035,6 +1035,12 @@ export const hotspots = [
     name: `frame_${p.id}`, label: p.id, hint: p.line, action: 'link', value: p.url, group: 'projects',
     art: { kind: 'frame', glyph: p.glyph, color: theme.lanes[p.lane] },
   })),
+  {
+    name: 'frame_ww3_benchmark', label: 'ww3-gpu', hint: '24-hour wave forecast benchmark',
+    action: 'link', value: 'https://github.com/h0ffmann/ww3-gpu/blob/3ec0bd9/docs/log/2026-12-06-quarter-degree-24h-cuda-spot.md',
+    group: 'benchmarks',
+    art: { kind: 'frame', print: { image: '/textures/ww3-gpu-24h-benchmark.png', y: 2.18, z: -1.08, size: 0.62 } },
+  },
   ...bots.map((b) => ({
     name: `bot_${b.id}`, label: b.name, hint: b.role, action: 'link', value: b.url, group: 'bots',
     art: { kind: 'bot', color: b.color },
