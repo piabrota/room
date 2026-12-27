@@ -524,8 +524,10 @@ export const benchmark = {
   ].map(view => ({ ...view, ratio: speedup(view.rows), source: study + 'notebooks/profiling/' + view.file + '.tsv' })),
 };
 
+export const airConditioner = { y: 2.52, z: 1.93, w: 0.64, h: 0.4, d: 0.1, trim: 0.025 };
+
 export const projects = [
-  { id: 'mu',        glyph: 'む',   lane: 'company', line: 'the company chart',             url: 'https://github.com/piabrota/mu', position: { y: 2.15, z: 1.64, width: 0.32 } },
+  { id: 'mu',        glyph: 'む',   lane: 'company', line: 'the company chart',             url: 'https://github.com/piabrota/mu', position: { y: 1.99, z: 1.64, width: 0.32 } },
   { id: 'dojo',      glyph: '道場', lane: 'company', line: 'the umbrella of the projects',   url: 'https://github.com/piabrota/dojo', position: { y: 2.12, z: -0.55, width: 0.3 } },
   { id: 'pirsig',    glyph: '無',   lane: 'write',   line: 'a second brain',                url: 'https://github.com/piabrota/pirsig', position: { y: 1.92, z: 1.17, width: 0.34 } },
   { id: 'gramatico', glyph: 'G',    lane: 'write',   line: 'Portuguese that reads once',    url: 'https://github.com/piabrota/gramatico', position: { y: 1.48, z: 1.63, width: 0.27 } },

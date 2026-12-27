@@ -79,6 +79,7 @@ Times are UTC. "Took" runs from the prompt to the pull request being ready for r
 | 42 | 7 Dec 01:43 | [#59](https://github.com/piabrota/room/pull/59) the square WW3 benchmark chart on the fabric wall | 7 min |
 | 43 | 27 Dec 14:57 | [#62](https://github.com/piabrota/room/pull/62) Smaller bevelled frames, new WW3 timings, the expanded Ouroboric wheel and a loading percentage. [Session log and checks](docs/GALLERY.md) | 11 min |
 | 44 | 27 Dec 15:22 | [#62](https://github.com/piabrota/room/pull/62) Reproduce the global and CPU measurements from 15 published trials and update the WW3-GPU exhibit | 4 min |
+| 45 | 27 Dec 16:08 | [#63](https://github.com/piabrota/room/pull/63) Lower the Mu frame 16 cm to clear the air conditioner and check the gap on every build | 2 min |
 
 **1.** [`PROMPT_1.txt`](prompts/PROMPT_1.txt)
 
@@ -524,6 +525,12 @@ Do a big PR in piabrota/room
 
 ```text
 benchmark still not updated. do a full lookup in ww3-gpu to reproduce latest benchmarks, and also display updated information about the project
+```
+
+**45.**
+
+```text
+fix ar coinditioner colliding with one of the boards in the wall
 ```
 
 The address of the reference room is left out of the prompts: this repository credits Felix
