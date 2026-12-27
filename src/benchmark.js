@@ -50,7 +50,7 @@ export function createBenchmark(config) {
   report.rel = 'noopener';
   const panel = node('div', '', 'benchmark-panel');
   panel.append(header, node('p', config.setup), node('p', config.machine), node('p', config.metric),
-    list, detail, node('p', config.equality), report);
+    list, detail, node('p', config.equality), node('p', config.comparison), report);
   dialog.append(panel);
   dialog.addEventListener('close', () => {
     detail.textContent = '';

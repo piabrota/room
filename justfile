@@ -111,3 +111,7 @@ clean:
 
 _deps:
     @[ -d node_modules ] || npm ci
+
+# test the project wall, chart, loader and text links in headless Chromium
+gallery: build
+    node scripts/gallery.mjs

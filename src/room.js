@@ -559,27 +559,22 @@ function placeholderRoom() {
   card([0.36, 0.17, 0.27], [sx + 0.32, levels[0] + 0.085, sz], '#3d3530');
 
   // ── the fabric wall: one framed print per project ──
+  const frameWood = std('#50342a', { roughness: 0.42 });
   art('frame').forEach((h, i) => {
-    const col = i % 4, row = Math.floor(i / 4);
-    const print = h.art.print;
-    const position = print ?? h.art.position;
-    const z = position?.z ?? 1.43 - col * 0.62, y = position?.y ?? 2.0 - row * 0.66;
-    const w = print?.size ?? 0.42, height = print?.size ?? 0.52;
+    const { z = 1.43 - (i % 4) * 0.62, y = 2 - Math.floor(i / 4) * 0.66, width: w = 0.32 } = h.art.position ?? {};
+    const height = w * 1.25;
     const frame = named(h.name); frame.position.set(-2.985, y, z); frame.rotation.y = Math.PI / 2;
-    mesh('', new THREE.BoxGeometry(w + 0.04, height + 0.04, 0.025), std('#1c1512', { roughness: 0.45 }), [0, 0, 0.012], frame);
-    let face;
-    if (print) {
-      const map = new THREE.Texture(pixel('diff'));
-      map.colorSpace = THREE.SRGBColorSpace;
-      map.anisotropy = anisotropy;
-      map.needsUpdate = true;
-      whenLoaded(image(print.image), (img) => { map.dispose(); map.image = img; map.needsUpdate = true; });
-      face = new THREE.MeshBasicMaterial({ map, toneMapped: false });
-    } else {
-      const map = frameArt({ glyph: h.art.glyph, title: h.label, line: h.hint, color: h.art.color, theme });
-      face = new THREE.MeshStandardMaterial({ map, roughness: 0.5 });
-    }
-    const pic = mesh('', new THREE.PlaneGeometry(w, height), face, [0, 0, 0.026], frame);
+    // A mitred moulding with a recessed print. One draw for all four bevelled rails.
+    const rim = new THREE.Shape(), opening = new THREE.Path();
+    const x = w / 2, v = height / 2, a = x + 0.016, b = v + 0.016;
+    rim.moveTo(-a, -b).lineTo(-a, b).lineTo(a, b).lineTo(a, -b).closePath();
+    opening.moveTo(-x, -v).lineTo(x, -v).lineTo(x, v).lineTo(-x, v).closePath();
+    rim.holes.push(opening);
+    const rail = new THREE.ExtrudeGeometry(rim, { depth: 0.032, bevelSegments: 1, bevelSize: 0.003, bevelThickness: 0.004 });
+    mesh('', rail, frameWood, [0, 0, 0], frame);
+    const map = frameArt({ ...h.art, title: h.label, line: h.hint, theme });
+    const face = new THREE.MeshStandardMaterial({ map, roughness: 0.65 });
+    const pic = mesh('', new THREE.PlaneGeometry(w, height), face, [0, 0, 0.021], frame);
     pic.castShadow = false;
   });
 

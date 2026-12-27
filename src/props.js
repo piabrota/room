@@ -252,11 +252,16 @@ export function buildLoop(g, mesh, std) {
   const runner = mesh('', new THREE.SphereGeometry(0.022, 12, 8), ringMat, [R, 0, 0], wheel);
   runner.castShadow = false;
   // the crates hang from the rim and stay upright
+  // Group the four edge faces and the two printed faces into two draws per crate.
+  const crate = new THREE.BoxGeometry(0.25, 0.12, 0.12);
+  crate.clearGroups();
+  crate.addGroup(0, 24, 0);
+  crate.addGroup(24, 12, 1);
+  const side = std('#8a6a46', { roughness: 0.9 });
   const boxes = crates.map((h) => {
     const tex = crateArt({ title: h.label, theme });
-    const side = new THREE.MeshStandardMaterial({ color: '#8a6a46', roughness: 0.9 });
     const face = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85 });
-    const b = mesh(h.name, new THREE.BoxGeometry(0.26, 0.13, 0.12), [side, side, side, side, face, face], [0, 0, 0]);
+    const b = mesh(h.name, crate, [side, face], [0, 0, 0]);
     b.rotation.y = Math.PI; // face the room
     return b;
   });

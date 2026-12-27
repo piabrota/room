@@ -77,6 +77,7 @@ Times are UTC. "Took" runs from the prompt to the pull request being ready for r
 | 40 | 13 Nov 00:28 | [#51](https://github.com/piabrota/room/pull/51) the room's load, by Fable 5.2 with a subagent, with no picture or model re-encoded: the page preloads its code, its fonts and the first frame's pictures, small colours first (`src/first.js`); every file of `public/` is asked for with its hash, so the host can keep it for good and a second visit makes 2 requests where it made 24 to 49 (`src/files.js`); Brotli and gzip copies made by the build; the shaders compiled once, behind the cover (95 programs to 58); the furniture in order of sight; the chart's stroke in a worker; a load budget in `just check` (`scripts/budget.mjs`); stills the same before and after | 3 h |
 | 41 | 12 Nov 16:32 | [#47](https://github.com/piabrota/room/pull/47) LOFI hides the room's overlays too: on the ▲ grid map (grid.piabrota.art, or the grid shot), the LOFI button set `?lofi` but the map stayed over the page, since the LOFI styles hid the canvas and the buttons and not the map, the lock or the live window | 30 min |
 | 42 | 7 Dec 01:43 | [#59](https://github.com/piabrota/room/pull/59) the square WW3 benchmark chart on the fabric wall | 7 min |
+| 43 | 27 Dec 14:57 | [#62](https://github.com/piabrota/room/pull/62) Smaller bevelled frames, new WW3 timings, the expanded Ouroboric wheel and a loading percentage. [Session log and checks](docs/GALLERY.md) | 11 min |
 
 **1.** [`PROMPT_1.txt`](prompts/PROMPT_1.txt)
 
@@ -500,6 +501,22 @@ like the entire screen
 so when users hover on each of the bars
 there is metadata ready to be displayed to the user
 choose a better position for the square
+```
+
+**43.**
+
+```text
+Do a big PR in piabrota/room
+
+
+
+- Make it updated with my projects, benchmarks, piabrota repos.
+- In the left wall, make the piabrota projects smaller, still clickable, but more assymetric, the benchmark old image is breaking this pattern
+- Make site more professional, improve 3d modeling
+- Make the site run faster, do optimizations
+- Add a loading screen so users now the environment is being loaded (with %)
+- Make sure to log this interaction, how much it took, results, and document in the repository.
+- Also be aware of ouroboric updates.
 ```
 
 The address of the reference room is left out of the prompts: this repository credits Felix

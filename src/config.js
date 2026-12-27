@@ -138,7 +138,7 @@ export const outside = {
 export const shots = {
   overview: { position: [3.1, 2.15, 3.3], target: [-0.4, 1.05, -0.6], fov: 50 },
   desk:     { position: [0.32, 1.36, 0.02], target: [0.2, 1.1, -1.5], fov: 46 },
-  fabric:   { position: [-0.55, 1.5, 1.5], target: [-3.0, 1.38, 0.95], fov: 54 }, // the projects' frames, and the universe simulator under its chart
+  fabric:   { position: [-0.55, 1.5, 1.5], target: [-3.0, 1.72, 0.86], fov: 54, portrait: { position: [0.95, 1.62, 0.59], target: [-3, 1.72, 0.59], fov: 60 } }, // the projects' frames, and the universe simulator under its chart
   shelf:    { position: [-1.75, 1.55, 0.4], target: [-2.1, 1.8, -1.9], fov: 52 }, // the works with a DOI, and tyler-durden-bot's board above them
   board:    { position: [2.55, 1.8, 0.25], target: [2.55, 1.82, -2.0], fov: 50 },
   window:   { position: [0.2, 1.62, 0.7], target: [0.2, 2.12, -2.0], fov: 56 },
@@ -395,7 +395,7 @@ export const deck = {
 // room's own words (the frames, the buoys, the slipbox's sleeves), then `more`, the
 // account's other public repositories as GitHub lists them, the most recently pushed first:
 // [name, description, 'archived'?], read with `gh api search/repositories -f q='user:<account>'`
-// on 12 November 2026. Private repositories and forks are left out. `words` are the index
+// on 12 November 2026, reconciled with public repositories on 27 December 2026. Private repositories and forks are left out. `words` are the index
 // tape's own: its header, its footer, and what stands for a missing description.
 const listed = (account, rows) => rows.map(([name, line, archived]) => ({ name, line, url: `https://github.com/${account}/${name}`, archived: !!archived }));
 const shown = (rows) => rows.map((r) => ({ name: r.url.split('/').pop(), line: r.line, url: r.url }));
@@ -415,7 +415,6 @@ export const catalogue = {
       ['legacy-CSUB', '[10YO] Do not use it as a base for new work. It is a record of my part in an underwater communication program. feat. w/ Brazilian Navy and LIOC (COPPE/UFRJ)'],
       ['ww3-dia-gpu-v2', 'ww3-dia-gpu-v2: the whole W3SNL1, inside WAVEWATCH III, bit for bit'],
       ['awesome-neurosymbolic-ai', 'when Symbolic AI meets DNN'],
-      ['chaceon', 'CPU/GPU wave modeling in pure agentic rust'],
       ['smart-notes', 'obsidian for humans', 'archived'],
       ['montaigne', 'text-to-sound (TTS) experiments', 'archived'],
       ['nashkell', 'game theory + haskell'],
@@ -459,7 +458,7 @@ export const catalogue = {
       ],
     },
     piabrota: {
-      name: 'piabrota', url: 'https://github.com/piabrota', color: '#bc2318', ink: '#f7f3ea',
+      name: 'piabrota', expanded: true, url: 'https://github.com/piabrota', color: '#bc2318', ink: '#f7f3ea',
       repos: () => once([...shown(projects), ...listed('piabrota', catalogue.accounts.piabrota.more)]),
       more: [
       ['agents', '🤖 piabrota\'s buddies'],
@@ -469,39 +468,41 @@ export const catalogue = {
       ],
     },
     // a partner of piabrota: its tape wears its band, and its repositories are the crates on the belt
-    'ouroboric-dev': { name: 'ouroboric-dev', url: 'https://github.com/ouroboric-dev', color: '#c2410c', ink: '#f7f3ea', partner: true },
+    'ouroboric-dev': { name: 'ouroboric-dev', url: 'https://github.com/ouroboric-dev', color: '#c2410c', ink: '#f7f3ea', partner: true, entries: () => [...shown(loop.crates), ...listed('ouroboric-dev', [['.github', 'Organisation profile and defaults']])] },
   },
 };
 
 // ── the fabric: piabrota's projects, framed on the left wall ──
 // `glyph` is the project's mark, typed (its drawing lives in its own
 // repository); `lane` picks the colour.
+export const loadingLabel = 'Loading environment';
 export const benchmark = {
   title: '24-hour wave forecast',
-  setup: '241 × 41 at 0.25° · first member, 8 m/s wind',
+  setup: '241 × 41 at 0.25° · uniform wind, 10 m/s',
   machine: 'Intel Core i9-14900 · NVIDIA RTX 4090 · shared workstation',
   metric: 'Median ww3_shel wall time across three runs',
-  equality: 'Common numeric output fields matched across all four builds. Full ensemble and strict matrix regtests pending.',
+  equality: '24 h · CUDA speedup was 11.72× over NOAA and 19.56× over MetOcean. Setup and postprocessing excluded.',
+  comparison: '7 days · Across ten runs, MetOcean MPI took 219.885 s and CUDA took 25.085 s (medians, 8.77×). NOAA was not measured.',
   close: 'Close',
   reportLabel: 'Benchmark report',
-  report: 'https://github.com/h0ffmann/ww3-gpu/blob/3ec0bd9/docs/log/2026-12-06-quarter-degree-24h-cuda-spot.md',
+  report: 'https://github.com/h0ffmann/ww3-gpu/blob/7ec90c1/docs/log/2026-12-17-forecast-runtime-study.md',
   builds: [
-    { name: 'NOAA Fortran', workers: '32 OpenMP threads', median: 75.020, runs: [74.789, 76.356, 75.020] },
-    { name: 'MetOcean 7.14', workers: '32 MPI ranks', median: 136.990, runs: [132.210, 141.070, 136.990] },
-    { name: 'Kokkos OpenMP', workers: '32 host threads', median: 42.630, runs: [42.630, 41.990, 43.280] },
-    { name: 'Kokkos CUDA', workers: 'Resident on one RTX 4090', median: 6.020, runs: [6.020, 6.240, 5.980] },
+    { name: 'NOAA Fortran', workers: '32 OpenMP threads', median: 65.151, runs: [64.302, 65.573, 65.151] },
+    { name: 'MetOcean Fortran', workers: '32 MPI ranks', median: 108.730, runs: [106.760, 108.730, 109.130] },
+    { name: 'Kokkos OpenMP', workers: '32 host threads', median: 31.180, runs: [31.290, 31.180, 30.370] },
+    { name: 'Kokkos CUDA', workers: 'Resident on one RTX 4090', median: 5.560, runs: [5.450, 5.660, 5.560] },
   ],
 };
 
 export const projects = [
-  { id: 'mu',        glyph: 'む',   lane: 'company', line: 'the company chart',             url: 'https://github.com/piabrota/mu' },
-  { id: 'dojo',      glyph: '道場', lane: 'company', line: 'the umbrella of the projects',   url: 'https://github.com/piabrota/dojo', position: { y: 2.18, z: -1.08 } },
-  { id: 'pirsig',    glyph: '無',   lane: 'write',   line: 'a second brain',                url: 'https://github.com/piabrota/pirsig' },
-  { id: 'gramatico', glyph: 'G',    lane: 'write',   line: 'Portuguese that reads once',    url: 'https://github.com/piabrota/gramatico' },
-  { id: 'alerts',    glyph: '≋',    lane: 'host',    line: 'alerts from official sources',  url: 'https://github.com/piabrota/alerts' },
-  { id: 'rax',       glyph: '代理', lane: 'host',    line: 'an agentic runtime in Rust',    url: 'https://github.com/piabrota/rax' },
-  { id: 'nix-os',    glyph: '无',   lane: 'host',    line: 'the box that serves the site',  url: 'https://github.com/piabrota/nix-os' },
-  { id: 'ihero',     glyph: '♫',    lane: 'play',    line: 'a music player and game, soon', url: 'https://github.com/piabrota/ihero' },
+  { id: 'mu',        glyph: 'む',   lane: 'company', line: 'the company chart',             url: 'https://github.com/piabrota/mu', position: { y: 2.15, z: 1.64, width: 0.32 } },
+  { id: 'dojo',      glyph: '道場', lane: 'company', line: 'the umbrella of the projects',   url: 'https://github.com/piabrota/dojo', position: { y: 2.12, z: -0.55, width: 0.3 } },
+  { id: 'pirsig',    glyph: '無',   lane: 'write',   line: 'a second brain',                url: 'https://github.com/piabrota/pirsig', position: { y: 1.92, z: 1.17, width: 0.34 } },
+  { id: 'gramatico', glyph: 'G',    lane: 'write',   line: 'Portuguese that reads once',    url: 'https://github.com/piabrota/gramatico', position: { y: 1.48, z: 1.63, width: 0.27 } },
+  { id: 'alerts',    glyph: '≋',    lane: 'host',    line: 'alerts from official sources',  url: 'https://github.com/piabrota/alerts', position: { y: 2.13, z: 0.2, width: 0.29 } },
+  { id: 'rax',       glyph: '代理', lane: 'host',    line: 'Rust agent runtime for Kubernetes',    url: 'https://github.com/piabrota/rax', position: { y: 1.49, z: 0.17, width: 0.36 } },
+  { id: 'nix-os',    glyph: '无',   lane: 'host',    line: 'NixOS for the piabrota servers',  url: 'https://github.com/piabrota/nix-os', position: { y: 1.37, z: 1.12, width: 0.3 } },
+  { id: 'ihero',     glyph: '♫',    lane: 'play',    line: 'a music player and game, soon', url: 'https://github.com/piabrota/ihero', position: { y: 1.62, z: -0.35, width: 0.26 } },
 ];
 
 // ── the bots: the org's two GitHub Apps, on the desk ──
@@ -595,7 +596,7 @@ export const reads = {
 };
 
 // ── what I read: the books of the owner's Goodreads, on the bookcase's top shelf, over the works with a DOI. Titles and
-// authors as his profile listed them on 12 November 2026: the three he is reading and the eleven
+// authors as his profile listed them on 12 November 2026, reconciled with public repositories on 27 December 2026. the three he is reading and the eleven
 // of the twenty he has read that the profile shows (the other nine, and the one he wants to read,
 // are on pages Goodreads keeps from a robot: add them here when the owner lists them). Certainty by
 // Construction, which he is reading, already stands among `reads` above and is not here twice.
@@ -665,14 +666,21 @@ export const loop = {
   crates: [
     { id: 'ouroboric',   line: 'the charter, the standards, the journal',  url: 'https://github.com/ouroboric-dev/ouroboric' },
     { id: 'yggdrasil',   line: 'an open software factory: agents build, humans steer', url: 'https://github.com/ouroboric-dev/yggdrasil' },
-    { id: 'asgard',      line: 'the company factory',                      url: 'https://github.com/ouroboric-dev/asgard' },
-    { id: 'odin',        line: 'the orchestrator and its graph engine',    url: 'https://github.com/ouroboric-dev/odin' },
+    { id: 'asgard',      line: 'the company factory on Yggdrasil (design)',                      url: 'https://github.com/ouroboric-dev/asgard' },
+    { id: 'odin',        line: 'graph engine, ygg CLI, routing and ledger',    url: 'https://github.com/ouroboric-dev/odin' },
     { id: 'gleipnir',    line: 'the harness and its sandbox',              url: 'https://github.com/ouroboric-dev/gleipnir' },
     { id: 'jormungandr', line: 'the loop: build, check, fix',              url: 'https://github.com/ouroboric-dev/jormungandr' },
     { id: 'gungnir',     line: 'the contract: types and schemas',          url: 'https://github.com/ouroboric-dev/gungnir' },
     { id: 'havamal',     line: 'the skill library',                        url: 'https://github.com/ouroboric-dev/havamal' },
     { id: 'mimir',       line: 'the public benchmark kit',                 url: 'https://github.com/ouroboric-dev/mimir' },
     { id: 'voluspa',     line: 'the graphs and their stage prompts',       url: 'https://github.com/ouroboric-dev/voluspa' },
+    { id: 'bifrost', line: 'task tracker adapters', url: 'https://github.com/ouroboric-dev/bifrost' },
+    { id: 'task-tracker', line: 'the task tracker', url: 'https://github.com/ouroboric-dev/task-tracker' },
+    { id: 'midgard-react', line: 'React application templates', url: 'https://github.com/ouroboric-dev/midgard-react' },
+    { id: 'niflheim-local', line: 'local services and startup', url: 'https://github.com/ouroboric-dev/niflheim-local' },
+    { id: 'nidavellir-go', line: 'Go CLI and desktop tools', url: 'https://github.com/ouroboric-dev/nidavellir-go' },
+    { id: 'helheim-go', line: 'Go services and templates', url: 'https://github.com/ouroboric-dev/helheim-go' },
+    { id: 'ouroboric-packages', line: 'official PyPI and crates.io packages', url: 'https://github.com/ouroboric-dev/ouroboric-packages' },
   ],
 };
 
@@ -691,11 +699,11 @@ export const slipbox = {
       card: { kind: 'repo', pill: ['GitHub', 'piabrota/pirsig'], title: 'pirsig brain', line: 'the technical implementation: PARA and a slip-box, as files' } },
   ],
   sleeves: [
-    { id: 'ww3-gpu',        line: 'WAVEWATCH III on the GPU, bit for bit',     url: 'https://github.com/h0ffmann/ww3-gpu' },
+    { id: 'ww3-gpu',        line: 'WAVEWATCH III with resident CUDA kernels',     url: 'https://github.com/h0ffmann/ww3-gpu' },
     { id: 'picasso',        line: 'deterministic toolchains: just, nix, rust', url: 'https://github.com/h0ffmann/picasso' },
     { id: 'closed-source',  line: 'research on licences, and a book',          url: 'https://github.com/h0ffmann/closed-source' },
     { id: 'proof',          line: 'Lean kernels and graphs',                   url: 'https://github.com/h0ffmann/proof' },
-    { id: 'nagori',         line: '名残',                                      url: 'https://github.com/h0ffmann/nagori' },
+    { id: 'chaceon', line: 'Ocean forecasting in Rust', url: 'https://github.com/h0ffmann/chaceon' },
     { id: 'south-disaster', line: 'disaster alerts for the south of Brazil',   url: 'https://github.com/h0ffmann/astrbot_dw_ext_br_south_disaster' },
     { id: 'south-waterq',   line: 'bathing-water alerts for the south of Brazil', url: 'https://github.com/h0ffmann/astrbot_dw_ext_br_south_waterq' },
     { id: 'swim-sync',      line: 'a swim training app',                       url: 'https://github.com/h0ffmann/swim-sync' },
@@ -745,7 +753,7 @@ const mailto = ['mailto:', emailText].join('');
 // ── the newsletter: the owner's Substack. The door's gate subscribes to it (`door.gate` below),
 // and the LOFI page links it. Substack has no public API to subscribe someone, so the room opens
 // its subscribe page with the visitor's address filled in (`subscribe` + `?email=`, read to work
-// on 12 November 2026), and the visitor confirms there.
+// on 12 November 2026, reconciled with public repositories on 27 December 2026., and the visitor confirms there.
 export const newsletter = {
   name: 'hoffmagic', on: 'Substack', handle: 'hoffmagic.substack.com',
   url: 'https://hoffmagic.substack.com', subscribe: 'https://hoffmagic.substack.com/subscribe',
@@ -1056,7 +1064,7 @@ export const hotspots = [
     name: 'frame_ww3_benchmark', label: 'ww3-gpu', hint: 'Open the interactive 24-hour benchmark',
     action: 'benchmark',
     group: 'benchmarks',
-    art: { kind: 'frame', print: { image: '/textures/ww3-gpu-24h-benchmark.png', y: 2.0, z: 0.81, size: 0.62 } },
+    art: { kind: 'frame', bars: benchmark.builds, color: theme.lanes.host, position: { y: 1.81, z: 0.69, width: 0.37 } },
   },
   ...bots.map((b) => ({
     name: `bot_${b.id}`, label: b.name, hint: b.role, action: 'link', value: b.url, group: 'bots',
