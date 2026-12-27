@@ -105,10 +105,14 @@ export function createCameraRig(camera, shots, gltfCameras = [], { center = [0.3
     justDragged() { return !!drag?.moved || performance.now() - draggedAt < 250; },
     get looking() { return Math.abs(lookGoal.yaw) + Math.abs(lookGoal.pitch) > 1e-3; },
     onChange(fn) { listeners.push(fn); },
-    setPortrait(v) { portrait = v; },
+    setPortrait(v) {
+      if (portrait === v) return;
+      portrait = v;
+      if (all[current]?.portrait) rig.go(current, true);
+    },
     go(name, instant = false) {
       const s = all[name]; if (!s) return;
-      const to = poseOf(s);
+      const to = poseOf(portrait && s.portrait ? s.portrait : s);
       // fold the look-around into the base pose, so going back to the shot is one smooth turn
       if (Math.abs(look.yaw) + Math.abs(look.pitch) > 1e-4) {
         quat.premultiply(_yaw.setFromAxisAngle(UP, look.yaw)).multiply(_pitch.setFromAxisAngle(RIGHT, look.pitch));

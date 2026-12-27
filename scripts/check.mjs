@@ -36,6 +36,29 @@ for (const h of config.hotspots ?? []) {
   if (h.action === 'shot' && !config.shots[h.value]) fail(5, `hotspot "${h.name}" points at missing shot "${h.value}"`);
   if (h.action === 'sfx' && !config.sfx[h.value]) fail(5, `hotspot "${h.name}" plays missing sfx "${h.value}"`);
 }
+// A print and its dialog must tell the same story. The wall uses metres, including
+// a 16 mm rail and a 3 mm bevel along each edge (src/room.js).
+const prints = config.hotspots.filter(h => h.art?.kind === 'frame');
+for (const [i, print] of prints.entries()) {
+  const a = print.art.position;
+  if (!a) continue;
+  for (const other of prints.slice(i + 1)) {
+    const b = other.art.position;
+    if (!b) continue;
+    const half = (a.width + b.width) / 2;
+    if (Math.abs(a.z - b.z) < half + 0.038 && Math.abs(a.y - b.y) < half * 1.25 + 0.038)
+      fail(5, `frames overlap: ${print.name} and ${other.name}`);
+  }
+  if (print.action === 'benchmark' && print.art.bars !== config.benchmark.builds)
+    fail(5, 'the benchmark print and dialog must share their measurements');
+}
+for (const { name, runs, median } of config.benchmark?.views.flatMap(view => view.rows) ?? []) {
+  const sorted = [...runs].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  const measured = (sorted[middle] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2;
+  if (!runs.length || !runs.every(t => Number.isFinite(t) && t > 0) || measured !== median)
+    fail(5, `check the runs and median for ${name}`);
+}
 
 // 6. Every tape is a module with the contract, and ids are unique.
 const ids = new Set();

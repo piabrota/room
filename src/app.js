@@ -53,9 +53,15 @@ scene.add(camera);
 const sig = config.signature;
 renderSignature(document.getElementById('signature'), sig);
 const loading = document.getElementById('loading');
-const setProgress = (p) => loading?.style.setProperty('--p', String(p));
+// Weighted first-frame milestones. Optional furniture streams after entry.
+function progress(percent) {
+  loading.setAttribute('aria-valuenow', percent);
+  loading.querySelector('b').textContent = percent + '%';
+  loading.style.setProperty('--progress', percent + '%');
+}
+progress(12);
 
-const room = await loadRoom(scene, config.roomModel, setProgress, quality);
+const room = await loadRoom(scene, config.roomModel, p => progress(12 + Math.round(p * 40)), quality);
 const you = buildBody(config.body); scene.add(you); // your feet, when you look down
 const rig = createCameraRig(camera, config.shots, room.root.userData.cameras, { canvas });
 const recording = new URLSearchParams(location.search).has('record'); // `just record`: no ambient occlusion
@@ -402,14 +408,22 @@ addEventListener('resize', resize); resize();
 
 // Compile every shader and upload every texture before the first frame,
 // so the first move to a new shot never stalls.
+const textures = new Set();
 scene.traverse((o) => {
-  for (const m of [o.material].flat()) for (const k of ['map', 'emissiveMap']) if (m?.[k]) renderer.initTexture(m[k]);
+  for (const m of [o.material].flat()) {
+    if (m?.map) textures.add(m.map);
+    if (m?.emissiveMap) textures.add(m.emissiveMap);
+  }
 });
+for (const texture of textures) renderer.initTexture(texture);
+textures.clear();
+progress(68);
 rig.update(0);
 await post.compile().catch(() => {}); // for the buffer the room is drawn into (src/post.js): the first frame makes none again
 // The surfaces' small colours (80 kB, asked for by src/main.js before this code arrived) are worth
 // a moment's wait, so the cover lifts on a floor and walls; `just record` waits for every picture
 // of the first frame, so its stills never catch one half way.
+progress(86);
 const firstPictures = picturesIn(firstFiles(config, quality, room.day));
 await (recording ? firstPictures : Promise.race([picturesIn(quickFiles()), new Promise((done) => setTimeout(done, 800))]));
 room.settled = Promise.all([room.settled, firstPictures]); // nothing more will change by itself (`just peek`)
@@ -418,7 +432,9 @@ redrawShadows();
 // upload happen here, so when the cover lifts the room is there and already moving. The room's
 // clock is not touched (no `room.update`): the water's simulation starts at the loop's first frame.
 try { you.follow(camera); live.update(); post.render(0, elapsed, false); } catch { /* the loop will draw it */ }
-loading?.classList.add('done');
+progress(100);
+loading.classList.add('done');
+loading.setAttribute('aria-hidden', 'true');
 // The furniture's files, now that the room is on screen (src/furniture.js): what the camera sees
 // first, and each piece's shaders compiled before it takes its stand-in's place.
 room.furnish(recording ? undefined : { camera, prepare: (model) => post.compile(model) });

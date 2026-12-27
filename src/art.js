@@ -39,7 +39,7 @@ function fit(ctx, text, max, size, font) {
 }
 
 // A framed print for one project: its glyph, its name, its line.
-export function frameArt({ glyph, title, line, color, theme }) {
+export function frameArt({ bars, ratio, glyph, title, line, color, theme }) {
   const [c, ctx] = canvas(384, 480);
   ctx.fillStyle = '#e9e4d8'; ctx.fillRect(0, 0, 384, 480); // the mat
   ctx.fillStyle = theme.bg; ctx.fillRect(28, 28, 328, 424);
@@ -48,9 +48,18 @@ export function frameArt({ glyph, title, line, color, theme }) {
   g.addColorStop(0, color + '66'); g.addColorStop(1, color + '00');
   ctx.fillStyle = g; ctx.fillRect(28, 28, 328, 424);
   ctx.fillStyle = theme.text; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const latin = /^[\x20-\x7e]+$/.test(glyph);
-  fit(ctx, glyph, 260, glyph.length > 1 ? 120 : 170, latin ? FONT_TITLE : CJK);
-  ctx.fillText(glyph, 192, 196);
+  if (bars) {
+    fit(ctx, ratio, 270, 100, FONT_TITLE); ctx.fillText(ratio, 192, 138);
+    const max = Math.max(...bars.map(b => b.median));
+    bars.forEach(({ median }, i) => {
+      ctx.fillStyle = i === bars.length - 1 ? color : theme.text;
+      ctx.fillRect(65, 223 + i * 45, 254 * median / max, 25);
+    });
+  } else {
+    const latin = /^[\x20-\x7e]+$/.test(glyph);
+    fit(ctx, glyph, 260, glyph.length > 1 ? 120 : 170, latin ? FONT_TITLE : CJK);
+    ctx.fillText(glyph, 192, 196);
+  }
   ctx.fillStyle = color; ctx.fillRect(56, 330, 272, 4);
   ctx.fillStyle = theme.text; fit(ctx, title, 272, 46, FONT_TITLE); ctx.fillText(title, 192, 372);
   ctx.fillStyle = theme.muted; fit(ctx, line, 280, 19, FONT_MONO); ctx.fillText(line, 192, 414);

@@ -42,8 +42,12 @@ let room = null; // the HIFI app, once loaded
 
 document.title = gridHome ? `${config.grid.title} · ${config.signature.name}` : `${config.signature.name} · room`;
 document.body.classList.toggle('grid-home', gridHome);
-renderLofi(document.getElementById('fallback'), config);
+let readingReady = false;
 guard(config.guard); // a black page for a screenshot, where a page can tell (src/guard.js)
+
+const cover = document.getElementById('loading');
+cover.setAttribute('aria-label', config.loadingLabel);
+cover.querySelector('span').textContent = config.loadingLabel;
 
 const toggle = document.getElementById('view');
 toggle.hidden = !canHifi;
@@ -63,11 +67,21 @@ async function show(next, remember) {
   if (mode === 'hifi') {
     // the pictures of the first frame are asked for now, while the room's code is still on its way (src/first.js)
     if (!room) { try { warm(quickFiles(), 'high'); warm(firstFiles(config, pick()), 'low'); } catch { /* the room asks for them itself */ } }
-    room ??= await import('./app.js');
+    try {
+      room ??= await import('./app.js');
+    } catch (error) {
+      console.error(error);
+      toggle.hidden = true;
+      return show('lofi', false);
+    }
     // The visitor may have switched back while the room was loading.
     if (mode === 'hifi') room.resume(); else room.pause();
   } else {
     room?.pause();
+    if (!readingReady) {
+      renderLofi(document.getElementById('fallback'), config);
+      readingReady = true;
+    }
   }
 }
 

@@ -41,7 +41,19 @@ export function renderLofi(root, config) {
   const work = () => {
     const linkSpots = (g) => config.hotspots.filter((h) => h.group === g && h.action === 'link').map((h) => [h.label, h.value, h.hint]);
     const s = section('work');
-    s.append(el('h3', 'piabrota'), links(config.projects.map((p) => [p.id, p.url, p.line])));
+    const { benchmark, catalogue } = config;
+    s.append(el('h3', benchmark.title), el('p', benchmark.project), el('p', benchmark.version),
+      links(benchmark.views.map(v => [v.label, v.source,
+        v.ratio + ' · ' + v.rows.map(row => row.name + ' ' + row.median.toFixed(3) + ' s').join(' / ')])),
+      el('p', benchmark.views[0].result), links(benchmark.links));
+    for (const account of Object.values(catalogue.accounts)) {
+      const repos = account.partner ? account.entries() : account.repos();
+      const group = el('details');
+      group.open = !!account.expanded;
+      group.append(el('summary', account.name + ' · ' + catalogue.words.count(repos.length)),
+        links(repos.map(repo => [repo.name, repo.url, repo.line])));
+      s.append(group);
+    }
     s.append(el('h3', 'works with a DOI'), links(config.works.map((w) => [w.title, `https://doi.org/${w.doi}`, `doi ${w.doi}`])));
     s.append(el('h3', config.papers.group), links(config.papers.list.map((p) => [p.title, `https://aixiv.online/abs/${p.aixiv}`, `aiXiv:${p.aixiv} · ${p.by}`])));
     s.append(el('h3', 'friends'), links([[config.sea.label, config.sea.url, config.sea.hint], [config.loop.label, config.loop.url, config.loop.hint]]));

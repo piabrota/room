@@ -24,9 +24,10 @@ export default {
     ctx.textAlign = 'center';
     loop.crates.forEach((c, i) => {
       const a = (i / loop.crates.length) * Math.PI * 2 - Math.PI / 2, x = cx + Math.cos(a) * (R + 62), y = cy + Math.sin(a) * (R + 46);
-      ctx.fillStyle = i === on ? '#c2410c' : '#7a4a2a'; ctx.font = `${i === on ? 9 : 8}px ${FACES.pixel}`; ctx.fillText(c.id, x, y);
+      ctx.fillStyle = i === on ? '#c2410c' : '#7a4a2a'; ctx.font = `${i === on ? 9 : 8}px ${FACES.pixel}`; ctx.fillText(c.id, x, y, 50);
     });
-    ctx.fillStyle = '#c2410c'; ctx.font = `13px ${FONT_MONO}`; ctx.fillText(loop.crates[on].line, cx, cy + 6);
+    ctx.fillStyle = '#c2410c'; ctx.font = `13px ${FONT_MONO}`; ctx.fillText(loop.crates[on].id, cx, cy - 8, 150);
+    ctx.fillText(loop.crates[on].line, cx, cy + 12, 155);
     ctx.textAlign = 'left';
   },
   input({ type }) { if (type === 'click') window.open(loop.url, '_blank', 'noopener'); },

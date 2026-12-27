@@ -52,9 +52,16 @@ button.active kbd { opacity: .85; }
 #tooltip strong { display: block; font: 400 16px/1.2 var(--title); letter-spacing: .02em; }
 #tooltip span { display: block; color: var(--dim); margin-top: 2px; }
 #tooltip span[hidden] { display: none; }
-#loading { position: fixed; left: 0; right: 0; bottom: 0; height: 2px; pointer-events: none; }
-#loading span { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--accent); transition: width .3s; }
-#loading.done { opacity: 0; transition: opacity .6s .2s; }
+#loading { position: fixed; inset: 0; z-index: 1; display: grid; place-items: center; background: var(--bg); }
+#loading div { width: min(76vw, 340px); display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 16px; }
+#loading span { font: 24px var(--title); }
+#loading b { color: var(--accent-text); font-variant-numeric: tabular-nums; }
+#loading i { grid-column: 1 / -1; height: 4px; background: var(--border); }
+#loading i::before { content: ""; display: block; width: var(--progress, 0%); height: 100%; background: var(--accent-text); }
+#loading.done { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  #loading.done { transition: opacity .32s .12s; }
+}
 #enter { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px;
   background: radial-gradient(ellipse at center, #0b0d1299, #0b0d12ee); transition: opacity .6s; }
 #enter button { font: 400 20px/1 var(--title); letter-spacing: .04em; padding: 14px 24px; background: var(--accent); border-color: var(--accent); }
@@ -79,6 +86,7 @@ body.lofi #fallback ul { margin: 0; padding: 0; list-style: none; }
 body.lofi #fallback li { margin: .35em 0; }
 body.lofi #fallback li span:last-child { color: var(--dim); }
 body.lofi #fallback nav { display: flex; flex-wrap: wrap; gap: 4px 0; margin-top: 14px; }
+body.lofi #fallback summary { cursor: pointer; padding: .75em 0; border-top: 1px solid var(--border); }
 body.lofi #fallback nav a { text-transform: lowercase; }
 body.lofi #fallback h3 { margin: 1.4em 0 .3em; font-size: 12px; font-weight: normal; color: var(--dim); text-transform: lowercase; }
 body.lofi #fallback .page { font-size: 15px; line-height: 1.65; }
@@ -327,6 +335,16 @@ body.guarded #lock .gate input { -webkit-user-select: text; user-select: text; }
 .benchmark-track { grid-column: 1 / -1; display: block; height: 12px; }
 .benchmark-fill { display: block; height: 100%; background: #89a5b5; }
 .benchmark-bar:nth-child(3) .benchmark-fill { background: #55c8fb; }
-.benchmark-bar:nth-child(4) .benchmark-fill { background: #ffc266; }
+.benchmark-bar:last-child .benchmark-fill { background: #ffc266; }
 .benchmark .benchmark-detail { min-height: 3em; color: #ffc266; }
 .benchmark a { color: #55c8fb; }
+
+.benchmark h2 strong { color: #ffc266; margin-left: .4em; font-weight: 400; white-space: nowrap; }
+.benchmark-controls, .benchmark footer { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 1em 0; }
+.benchmark-controls button { font: inherit; padding: .5em .75em; }
+.benchmark-controls [aria-pressed=true] { color: #090f16; background: #ffc266; border-color: #ffc266; }
+.benchmark footer a { text-underline-offset: .22em; }
+@media (max-width: 480px) {
+  .benchmark-controls { gap: 6px; }
+  .benchmark-controls button { padding: .6em; font-size: 11px; }
+}
