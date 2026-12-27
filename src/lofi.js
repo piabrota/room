@@ -42,8 +42,10 @@ export function renderLofi(root, config) {
     const linkSpots = (g) => config.hotspots.filter((h) => h.group === g && h.action === 'link').map((h) => [h.label, h.value, h.hint]);
     const s = section('work');
     const { benchmark, catalogue } = config;
-    s.append(el('h3', benchmark.title), el('p', benchmark.setup),
-      links([[benchmark.reportLabel, benchmark.report, benchmark.equality]]), el('p', benchmark.comparison));
+    s.append(el('h3', benchmark.title), el('p', benchmark.project), el('p', benchmark.version),
+      links(benchmark.views.map(v => [v.label, v.source,
+        v.ratio + ' · ' + v.rows.map(row => row.name + ' ' + row.median.toFixed(3) + ' s').join(' / ')])),
+      el('p', benchmark.views[0].result), links(benchmark.links));
     for (const account of Object.values(catalogue.accounts)) {
       const repos = account.partner ? account.entries() : account.repos();
       const group = el('details');

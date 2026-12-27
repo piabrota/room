@@ -115,3 +115,7 @@ _deps:
 # test the project wall, chart, loader and text links in headless Chromium
 gallery: build
     node scripts/gallery.mjs
+
+# reproduce the published benchmark arithmetic from a local ww3-gpu clone
+ww3-results repo="../ww3-gpu":
+    node scripts/ww3-results.mjs "{{repo}}"

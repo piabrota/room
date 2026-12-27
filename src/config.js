@@ -476,22 +476,52 @@ export const catalogue = {
 // `glyph` is the project's mark, typed (its drawing lives in its own
 // repository); `lane` picks the colour.
 export const loadingLabel = 'Loading environment';
+const ww3 = 'https://github.com/h0ffmann/ww3-gpu';
+const study = ww3 + '/blob/7ec90c1ba2eca654ae47853a132576d4e8112a75/';
+// Three trials per solver in source order. Subtract cooling before taking the median.
+function series(name, workers, runs) {
+  return { name, workers, runs, median: [...runs].sort((a, b) => a - b)[1] };
+}
+const globalWall = [
+  series('MetOcean 7.14 OpenMP', '32 CPU threads', [1880.539, 1847.541, 1850.325]),
+  series('Kokkos Hybrid', '8 host threads + RTX 4090', [98.772, 100.147, 97.979]),
+];
+const cooling = [6.255, 5.212, 5.211];
+const cpu = globalWall[0];
+const compute = [
+  series(cpu.name, cpu.workers, cpu.runs.map((t, i) => Number((t - cooling[i]).toFixed(3)))),
+  globalWall[1], // No cooling pauses in the Hybrid trials.
+];
+const regional = [
+  series('MetOcean 7.14 OpenMP', '32 threads', [19.222, 19.737, 19.280]),
+  series('Kokkos OpenMP · default', '1,024 / 1,024 MiB', [8.186, 8.141, 8.167]),
+  series('Kokkos OpenMP · larger batch', '8,192 / 1,024 MiB', [8.091, 8.543, 8.189]),
+];
+const speedup = rows => (rows[0].median / rows.at(-1).median).toFixed(2) + '×';
+const globalGrid = 'One simulated hour · 0.25° global grid · 562,519 sea points · 50 frequencies × 36 directions';
+const matched = 'All six significant wave height files matched byte for byte for this wind cycle. Full WW3 regression testing is pending.';
 export const benchmark = {
-  title: '24-hour wave forecast',
-  setup: '241 × 41 at 0.25° · uniform wind, 10 m/s',
-  machine: 'Intel Core i9-14900 · NVIDIA RTX 4090 · shared workstation',
-  metric: 'Median ww3_shel wall time across three runs',
-  equality: '24 h · CUDA speedup was 11.72× over NOAA and 19.56× over MetOcean. Setup and postprocessing excluded.',
-  comparison: '7 days · Across ten runs, MetOcean MPI took 219.885 s and CUDA took 25.085 s (medians, 8.77×). NOAA was not measured.',
+  title: 'WW3-GPU',
+  project: 'WAVEWATCH III forecasts ocean waves. This C++ and Kokkos port moves calculations to CUDA while the CPU coordinates the forecast.',
+  machine: 'Intel Core i9-14900 · NVIDIA GeForce RTX 4090',
+  version: 'Benchmark v1.0.1 · 23 Dec 2026',
   close: 'Close',
-  reportLabel: 'Benchmark report',
-  report: 'https://github.com/h0ffmann/ww3-gpu/blob/7ec90c1/docs/log/2026-12-17-forecast-runtime-study.md',
-  builds: [
-    { name: 'NOAA Fortran', workers: '32 OpenMP threads', median: 65.151, runs: [64.302, 65.573, 65.151] },
-    { name: 'MetOcean Fortran', workers: '32 MPI ranks', median: 108.730, runs: [106.760, 108.730, 109.130] },
-    { name: 'Kokkos OpenMP', workers: '32 host threads', median: 31.180, runs: [31.290, 31.180, 30.370] },
-    { name: 'Kokkos CUDA', workers: 'Resident on one RTX 4090', median: 5.560, runs: [5.450, 5.660, 5.560] },
+  builds: compute,
+  speedup: speedup(compute),
+  links: [
+    ['Project', ww3], ['Release v1.0.3', ww3 + '/releases/tag/v1.0.3'],
+    ['Preprint v11', study + 'pubs/preprint/v11/paper.md'],
+    ['Methods', study + 'docs/WW3_FULL_MODEL_TIMING_202612.md'],
   ],
+  views: [
+    { label: 'Global compute', rows: compute, setup: globalGrid, result: matched,
+      metric: 'Median of three runs, excluding recorded cooling pauses. Includes startup and output.', file: 'global-heavy' },
+    { label: 'Global wall time', rows: globalWall, setup: globalGrid, result: matched,
+      metric: 'Median of three runs including cooling. CPU pauses lasted 6.255, 5.212 and 5.211 s. Hybrid had none.', file: 'global-heavy' },
+    { label: 'Regional CPU', rows: regional, setup: '12 simulated hours · 120 × 80 GFS grid · 9,204 sea points · 32 OpenMP threads',
+      metric: 'Median wall time over three runs. The ratio compares MetOcean with the larger Kokkos batch setting.',
+      result: 'All nine native grids matched byte for byte. Full regression testing is pending.', file: 'cpu-batches' },
+  ].map(view => ({ ...view, ratio: speedup(view.rows), source: study + 'notebooks/profiling/' + view.file + '.tsv' })),
 };
 
 export const projects = [
@@ -699,7 +729,7 @@ export const slipbox = {
       card: { kind: 'repo', pill: ['GitHub', 'piabrota/pirsig'], title: 'pirsig brain', line: 'the technical implementation: PARA and a slip-box, as files' } },
   ],
   sleeves: [
-    { id: 'ww3-gpu',        line: 'WAVEWATCH III with resident CUDA kernels',     url: 'https://github.com/h0ffmann/ww3-gpu' },
+    { id: 'ww3-gpu',        line: 'WAVEWATCH III · Kokkos Hybrid · ' + benchmark.speedup + ' global compute speedup',     url: 'https://github.com/h0ffmann/ww3-gpu' },
     { id: 'picasso',        line: 'deterministic toolchains: just, nix, rust', url: 'https://github.com/h0ffmann/picasso' },
     { id: 'closed-source',  line: 'research on licences, and a book',          url: 'https://github.com/h0ffmann/closed-source' },
     { id: 'proof',          line: 'Lean kernels and graphs',                   url: 'https://github.com/h0ffmann/proof' },
@@ -1061,10 +1091,10 @@ export const hotspots = [
     art: { kind: 'frame', glyph: p.glyph, color: theme.lanes[p.lane], position: p.position },
   })),
   {
-    name: 'frame_ww3_benchmark', label: 'ww3-gpu', hint: 'Open the interactive 24-hour benchmark',
+    name: 'frame_ww3_benchmark', label: 'ww3-gpu', hint: benchmark.speedup + ' global compute speedup · compare trials',
     action: 'benchmark',
     group: 'benchmarks',
-    art: { kind: 'frame', bars: benchmark.builds, color: theme.lanes.host, position: { y: 1.81, z: 0.69, width: 0.37 } },
+    art: { kind: 'frame', bars: benchmark.builds, ratio: benchmark.speedup, color: theme.lanes.host, position: { y: 1.81, z: 0.69, width: 0.37 } },
   },
   ...bots.map((b) => ({
     name: `bot_${b.id}`, label: b.name, hint: b.role, action: 'link', value: b.url, group: 'bots',

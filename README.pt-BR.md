@@ -78,6 +78,7 @@ Horários em UTC. "Levou" vai do prompt até o pull request ficar pronto para re
 | 41 | 12 nov 16:32 | [#47](https://github.com/piabrota/room/pull/47) o LOFI esconde também as camadas do quarto: no mapa do ▲ grid (grid.piabrota.art, ou o plano do grid), o botão LOFI punha `?lofi` mas o mapa ficava sobre a página, porque os estilos do LOFI escondiam o canvas e os botões e não o mapa, a fechadura ou a janela ao vivo | 30 min |
 | 42 | 7 dez 01:43 | [#59](https://github.com/piabrota/room/pull/59) o gráfico quadrado do benchmark do WW3 na parede do fabric | 7 min |
 | 43 | 27 dez 14:57 | [#62](https://github.com/piabrota/room/pull/62) Molduras menores com chanfro, novos tempos do WW3, mais projetos na roda da Ouroboric e progresso em porcentagem. [Registro e testes](docs/GALLERY.md) | 11 min |
+| 44 | 27 dez 15:22 | [#62](https://github.com/piabrota/room/pull/62) Recalcular os resultados globais e de CPU a partir de 15 execuções publicadas e atualizar o quadro do WW3-GPU | 4 min |
 
 **1.** [`PROMPT_1.txt`](prompts/PROMPT_1.txt)
 
@@ -517,6 +518,12 @@ Do a big PR in piabrota/room
 - Add a loading screen so users now the environment is being loaded (with %)
 - Make sure to log this interaction, how much it took, results, and document in the repository.
 - Also be aware of ouroboric updates.
+```
+
+**44.**
+
+```text
+benchmark still not updated. do a full lookup in ww3-gpu to reproduce latest benchmarks, and also display updated information about the project
 ```
 
 O endereço do quarto de referência foi tirado dos prompts: este repositório credita Felix

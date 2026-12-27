@@ -56,10 +56,15 @@ try {
       else await page.mouse.click(x, y);
     }
     assert.deepEqual(await page.evaluate(() => window.links), targets.map(t => t.href).filter(Boolean));
-    for (const [i, build] of benchmark.builds.entries()) {
-      await page.locator('.benchmark-bar').nth(i)[press]();
-      const detail = await page.locator('.benchmark-detail').textContent();
-      for (const run of build.runs) assert.ok(detail.includes(run.toFixed(3)));
+    for (const [index, view] of benchmark.views.entries()) {
+      await page.locator('.benchmark-controls button').nth(index)[press]();
+      assert.equal(await page.locator('.benchmark h2 strong').textContent(), view.ratio);
+      assert.equal(await page.locator('.benchmark footer a').first().getAttribute('href'), view.source);
+      for (const [i, build] of view.rows.entries()) {
+        await page.locator('.benchmark-bar').nth(i)[press]();
+        const detail = await page.locator('.benchmark-detail').textContent();
+        for (const run of build.runs) assert.ok(detail.includes(run.toFixed(3)));
+      }
     }
     await page.locator('.benchmark header button')[press]();
     await page.locator('[data-view=lofi]')[press]();

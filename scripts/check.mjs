@@ -52,7 +52,7 @@ for (const [i, print] of prints.entries()) {
   if (print.action === 'benchmark' && print.art.bars !== config.benchmark.builds)
     fail(5, 'the benchmark print and dialog must share their measurements');
 }
-for (const { name, runs, median } of config.benchmark?.builds ?? []) {
+for (const { name, runs, median } of config.benchmark?.views.flatMap(view => view.rows) ?? []) {
   const sorted = [...runs].sort((a, b) => a - b);
   const middle = Math.floor(sorted.length / 2);
   const measured = (sorted[middle] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2;

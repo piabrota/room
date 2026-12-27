@@ -78,6 +78,7 @@ Times are UTC. "Took" runs from the prompt to the pull request being ready for r
 | 41 | 12 Nov 16:32 | [#47](https://github.com/piabrota/room/pull/47) LOFI hides the room's overlays too: on the ▲ grid map (grid.piabrota.art, or the grid shot), the LOFI button set `?lofi` but the map stayed over the page, since the LOFI styles hid the canvas and the buttons and not the map, the lock or the live window | 30 min |
 | 42 | 7 Dec 01:43 | [#59](https://github.com/piabrota/room/pull/59) the square WW3 benchmark chart on the fabric wall | 7 min |
 | 43 | 27 Dec 14:57 | [#62](https://github.com/piabrota/room/pull/62) Smaller bevelled frames, new WW3 timings, the expanded Ouroboric wheel and a loading percentage. [Session log and checks](docs/GALLERY.md) | 11 min |
+| 44 | 27 Dec 15:22 | [#62](https://github.com/piabrota/room/pull/62) Reproduce the global and CPU measurements from 15 published trials and update the WW3-GPU exhibit | 4 min |
 
 **1.** [`PROMPT_1.txt`](prompts/PROMPT_1.txt)
 
@@ -517,6 +518,12 @@ Do a big PR in piabrota/room
 - Add a loading screen so users now the environment is being loaded (with %)
 - Make sure to log this interaction, how much it took, results, and document in the repository.
 - Also be aware of ouroboric updates.
+```
+
+**44.**
+
+```text
+benchmark still not updated. do a full lookup in ww3-gpu to reproduce latest benchmarks, and also display updated information about the project
 ```
 
 The address of the reference room is left out of the prompts: this repository credits Felix

@@ -39,7 +39,7 @@ function fit(ctx, text, max, size, font) {
 }
 
 // A framed print for one project: its glyph, its name, its line.
-export function frameArt({ bars, glyph, title, line, color, theme }) {
+export function frameArt({ bars, ratio, glyph, title, line, color, theme }) {
   const [c, ctx] = canvas(384, 480);
   ctx.fillStyle = '#e9e4d8'; ctx.fillRect(0, 0, 384, 480); // the mat
   ctx.fillStyle = theme.bg; ctx.fillRect(28, 28, 328, 424);
@@ -49,10 +49,11 @@ export function frameArt({ bars, glyph, title, line, color, theme }) {
   ctx.fillStyle = g; ctx.fillRect(28, 28, 328, 424);
   ctx.fillStyle = theme.text; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   if (bars) {
+    fit(ctx, ratio, 270, 100, FONT_TITLE); ctx.fillText(ratio, 192, 138);
     const max = Math.max(...bars.map(b => b.median));
     bars.forEach(({ median }, i) => {
       ctx.fillStyle = i === bars.length - 1 ? color : theme.text;
-      ctx.fillRect(65, 95 + i * 53, 254 * median / max, 25);
+      ctx.fillRect(65, 223 + i * 45, 254 * median / max, 25);
     });
   } else {
     const latin = /^[\x20-\x7e]+$/.test(glyph);
