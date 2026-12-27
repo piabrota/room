@@ -119,3 +119,7 @@ gallery: build
 # reproduce the published benchmark arithmetic from a local ww3-gpu clone
 ww3-results repo="../ww3-gpu":
     node scripts/ww3-results.mjs "{{repo}}"
+
+# test the saved playlist with a simulated unavailable Spotify frame
+playlist-check: build
+    node scripts/playlist.mjs

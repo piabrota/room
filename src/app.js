@@ -372,8 +372,7 @@ for (const st of radio.stations) {
   b.onclick = () => radio.tune(st.id); stationsEl.append(b);
 }
 if (radio.stations.length < 2) stationsEl.style.display = 'none'; // one station: nothing to choose
-// the owner's playlist: Spotify's Embed player over the room, made on the
-// click and removed on close (AGENTS.md, invariants 1 and 7)
+// The playlist panel pauses the radio. The optional embed is removed on close.
 const playlistBtn = document.getElementById('playlist');
 const player = createPlayer(document.getElementById('player'), config.playlist, {
   onOpen: () => { if (radio.on) radio.toggle(); playlistBtn.classList.add('active'); playlistBtn.setAttribute('aria-pressed', 'true'); },

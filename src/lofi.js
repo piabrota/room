@@ -5,6 +5,7 @@
 // their own page, so a visitor without WebGL reads them too. One column, plain text, hash routes
 // (#/about, #/posts/<slug>...). Built with DOM nodes and textContent,
 // never innerHTML, so config text and posts stay text.
+import { trackList } from './player.js';
 import { renderSignature } from './signature.js';
 import { frontMatter, renderMarkdown } from './markdown.js';
 import { creditsNodes } from './creditscard.js';
@@ -82,7 +83,11 @@ export function renderLofi(root, config) {
     const head = el('header'); renderSignature(head, signature); head.append(nav());
     const main = el('div', null, 'page');
     const [kind, slug] = path.split('/');
-    if (kind === 'posts' && slug) {
+    if (kind === 'mixtape' && config.playlist) {
+      const { title, by, words, app, url } = config.playlist;
+      main.append(el('h2', title), el('p', by), links([[words.app, app], [words.open, url]]),
+        el('p', words.note), el('h3', words.saved), trackList(config.playlist));
+    } else if (kind === 'posts' && slug) {
       const p = posts.find((x) => x.slug === slug);
       const art = el('article');
       if (p) { art.append(el('h2', p.title, 'title'), el('time', day(p.date)), renderMarkdown(p.body)); }
