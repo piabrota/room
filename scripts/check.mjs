@@ -42,6 +42,12 @@ const prints = config.hotspots.filter(h => h.art?.kind === 'frame');
 for (const [i, print] of prints.entries()) {
   const a = print.art.position;
   if (!a) continue;
+  // Leave at least 5 cm between the bevel and the air conditioner trim.
+  const ac = config.airConditioner;
+  const margin = ac.trim + 0.019 + 0.05;
+  if (Math.abs(a.z - ac.z) < (a.width + ac.w) / 2 + margin &&
+      Math.abs(a.y - ac.y) < (a.width * 1.25 + ac.h) / 2 + margin)
+    fail(5, `${print.name} is too close to the air conditioner`);
   for (const other of prints.slice(i + 1)) {
     const b = other.art.position;
     if (!b) continue;

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { ROOM } from './shell.js';
+import { airConditioner as AC } from './config.js';
 import { FONT_TITLE, FONT_MONO, FACES } from './art.js';
 
 // What makes the room lived in, and old: the things of a flat in Rio that someone works in, built
@@ -381,9 +382,8 @@ export function buildLived({ g, part, mesh, wood, woodPer, look, words, lite, an
   put([at(skin(new THREE.PlaneGeometry(0.3, 0.43), 'cal'), x1 - 0.009, 1.63, 0.69, 0, -Math.PI / 2, 0), at(tint(new THREE.CylinderGeometry(0.003, 0.003, 0.02, 6), 'dark'), x1 - 0.01, 1.835, 0.69, 0, 0, Math.PI / 2)]); // the calendar on the right wall, and its nail
   {
     // the air conditioner: a box through the left wall, its front in the room, a cord to a socket of its own
-    const AC = { y: 2.52, z: 1.93, w: 0.64, h: 0.4, d: 0.1 };
     put([at(boxed(AC.d, AC.h, AC.w, 'cream', { px: 'ac' }), x0 + AC.d / 2, AC.y, AC.z),
-      at(boxed(0.014, AC.h + 0.05, AC.w + 0.05, 'cream'), x0 + 0.007, AC.y, AC.z),
+      at(boxed(0.014, AC.h + 2 * AC.trim, AC.w + 2 * AC.trim, 'cream'), x0 + 0.007, AC.y, AC.z),
       at(plateGeo('socket'), x0 + 0.0045, 2.36, 2.42, 0, Math.PI / 2), at(tint(new THREE.CylinderGeometry(0.017, 0.017, 0.02, 10), 'rubber'), x0 + 0.019, 2.36, 2.42, 0, 0, Math.PI / 2),
       tube([[x0 + 0.06, AC.y - AC.h / 2, AC.z + 0.24], [x0 + 0.03, 2.22, AC.z + 0.33], [x0 + 0.03, 2.24, 2.38], [x0 + 0.03, 2.36, 2.42]], 0.004, 'rubber', 14)]);
   }
@@ -485,7 +485,7 @@ export function buildLived({ g, part, mesh, wood, woodPer, look, words, lite, an
     mark('ghost', 'left', -1.3, 1.9, 0.56, 0.7, 1);
     mark('chip', 'back', -1.62, 1.05, 0.3, 0.3, 0.8); mark('chip', 'front', -0.98, 0.55, 0.26, 0.26, 0.8); mark('chip', 'left', 2.2, 0.42, 0.3, 0.3, 0.7, { turn: 1 }); mark('chip', 'back', 1.98, 2.86, 0.22, 0.22, 0.6, { turn: 2 });
     // rust under the air conditioner; the hand's grey round the switch
-    mark('rust', 'left', 1.93, 2.32 - 0.42, 0.52, 0.86, 0.85);
+    mark('rust', 'left', AC.z, AC.y - AC.h / 2 - 0.42, 0.52, 0.86, 0.85);
     mark('hand', 'front', -0.9, 1.1, 0.34, 0.4, 1);
     // grime above the skirting and grey under the cornice, all round
     const W = x1 - x0, D = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;

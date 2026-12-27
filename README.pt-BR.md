@@ -79,6 +79,7 @@ Horários em UTC. "Levou" vai do prompt até o pull request ficar pronto para re
 | 42 | 7 dez 01:43 | [#59](https://github.com/piabrota/room/pull/59) o gráfico quadrado do benchmark do WW3 na parede do fabric | 7 min |
 | 43 | 27 dez 14:57 | [#62](https://github.com/piabrota/room/pull/62) Molduras menores com chanfro, novos tempos do WW3, mais projetos na roda da Ouroboric e progresso em porcentagem. [Registro e testes](docs/GALLERY.md) | 11 min |
 | 44 | 27 dez 15:22 | [#62](https://github.com/piabrota/room/pull/62) Recalcular os resultados globais e de CPU a partir de 15 execuções publicadas e atualizar o quadro do WW3-GPU | 4 min |
+| 45 | 27 dez 16:08 | [#63](https://github.com/piabrota/room/pull/63) Baixar o quadro Mu em 16 cm para afastá-lo do ar-condicionado e verificar a folga a cada compilação | 2 min |
 
 **1.** [`PROMPT_1.txt`](prompts/PROMPT_1.txt)
 
@@ -524,6 +525,12 @@ Do a big PR in piabrota/room
 
 ```text
 benchmark still not updated. do a full lookup in ww3-gpu to reproduce latest benchmarks, and also display updated information about the project
+```
+
+**45.**
+
+```text
+fix ar coinditioner colliding with one of the boards in the wall
 ```
 
 O endereço do quarto de referência foi tirado dos prompts: este repositório credita Felix
