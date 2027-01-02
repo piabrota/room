@@ -79,6 +79,7 @@ Horários em UTC. "Levou" vai do prompt até o pull request ficar pronto para re
 | 42 | 7 dez 01:43 | [#59](https://github.com/piabrota/room/pull/59) o gráfico quadrado do benchmark do WW3 na parede do fabric | 7 min |
 | 43 | 27 dez 14:57 | [#62](https://github.com/piabrota/room/pull/62) Molduras menores com chanfro, novos tempos do WW3, mais projetos na roda da Ouroboric e progresso em porcentagem. [Registro e testes](docs/GALLERY.md) | 11 min |
 | 44 | 27 dez 15:22 | [#62](https://github.com/piabrota/room/pull/62) Recalcular os resultados globais e de CPU a partir de 15 execuções publicadas e atualizar o quadro do WW3-GPU | 4 min |
+| 46 | 27 dez 16:29 | [#64](https://github.com/piabrota/room/pull/64) Mostrar a lista salva de GREAT RESET mesmo quando o Spotify não encontra a página, com opções de aplicativo, navegador e player | 8 min |
 
 **1.** [`PROMPT_1.txt`](prompts/PROMPT_1.txt)
 
@@ -524,6 +525,13 @@ Do a big PR in piabrota/room
 
 ```text
 benchmark still not updated. do a full lookup in ww3-gpu to reproduce latest benchmarks, and also display updated information about the project
+```
+
+**46.**
+
+```text
+We can’t seem to find the page you are looking for. playlist link seems to be broken, playlist still exists and is used on marola.dev
+https://open.spotify.com/playlist/2hsuqvhCouatM8DtmKKl7U
 ```
 
 O endereço do quarto de referência foi tirado dos prompts: este repositório credita Felix

@@ -79,6 +79,7 @@ Times are UTC. "Took" runs from the prompt to the pull request being ready for r
 | 42 | 7 Dec 01:43 | [#59](https://github.com/piabrota/room/pull/59) the square WW3 benchmark chart on the fabric wall | 7 min |
 | 43 | 27 Dec 14:57 | [#62](https://github.com/piabrota/room/pull/62) Smaller bevelled frames, new WW3 timings, the expanded Ouroboric wheel and a loading percentage. [Session log and checks](docs/GALLERY.md) | 11 min |
 | 44 | 27 Dec 15:22 | [#62](https://github.com/piabrota/room/pull/62) Reproduce the global and CPU measurements from 15 published trials and update the WW3-GPU exhibit | 4 min |
+| 46 | 27 Dec 16:29 | [#64](https://github.com/piabrota/room/pull/64) Show the saved GREAT RESET list even when Spotify returns a missing page, with optional app, web and player controls | 8 min |
 
 **1.** [`PROMPT_1.txt`](prompts/PROMPT_1.txt)
 
@@ -524,6 +525,13 @@ Do a big PR in piabrota/room
 
 ```text
 benchmark still not updated. do a full lookup in ww3-gpu to reproduce latest benchmarks, and also display updated information about the project
+```
+
+**46.**
+
+```text
+We can’t seem to find the page you are looking for. playlist link seems to be broken, playlist still exists and is used on marola.dev
+https://open.spotify.com/playlist/2hsuqvhCouatM8DtmKKl7U
 ```
 
 The address of the reference room is left out of the prompts: this repository credits Felix

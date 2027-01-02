@@ -1,6 +1,6 @@
 // The owner's playlist, in Spotify's Embed player, over the room
 // (AGENTS.md, invariants 1 and 7). The iframe is made when the visitor
-// opens the player and removed when they close it, so nothing of Spotify's
+// requests the embed and removed when they close it, so nothing of Spotify's
 // loads before the click and nothing plays after the close. Every word
 // comes from config.playlist; the artists are named beside the player.
 //
@@ -14,6 +14,32 @@
 // motion follows play and pause, not the beat.
 
 const ORIGIN = 'https://open.spotify.com';
+
+// The cross-origin embed can return HTTP 200 with a Spotify error page.
+export function trackList(cfg, select) {
+  const list = document.createElement('ol');
+  list.className = 'tracks';
+  for (const track of cfg.tracks) {
+    const row = document.createElement('li');
+    const title = document.createElement('a');
+    title.href = ORIGIN + '/track/' + track.id;
+    title.target = '_blank';
+    title.rel = 'noopener';
+    title.textContent = track.title;
+    const artists = document.createElement('span');
+    artists.textContent = track.artists.join(', ');
+    if (select) {
+      const button = document.createElement('button');
+      button.textContent = track.title;
+      button.onclick = () => select(track);
+      row.append(button, artists);
+    } else {
+      row.append(title, artists);
+    }
+    list.append(row);
+  }
+  return list;
+}
 
 export function createPlayer(root, cfg, { onOpen = () => {}, onClose = () => {}, onPlayback = () => {} } = {}) {
   if (!root || !cfg?.embed) return { open() {}, close() {}, toggle() {}, get on() { return false; }, get playing() { return false; } };
@@ -34,7 +60,12 @@ export function createPlayer(root, cfg, { onOpen = () => {}, onClose = () => {},
   const bar = el('div', null, 'bar'), fill = el('i'); bar.append(fill);
   now.append(eq, nowText, bar);
   const note = el('p', w.note, 'note');
-  const artists = el('p', `${w.artists} ${cfg.artists.join(' · ')}`, 'artists');
+  const tracks = trackList(cfg, selectTrack);
+  function selectTrack(track) {
+    if (f) removeFrame();
+    loadFrame(ORIGIN + '/embed/track/' + track.id + '?theme=0', track.title);
+    root.scrollTop = 0;
+  }
   // the lyrics toggle says where the lyrics are, and never shows the lyrics themselves
   const lyricsNote = el('p', w.lyricsNote, 'lyrics-note'); lyricsNote.id = 'player-lyrics'; lyricsNote.hidden = true;
   const lyrics = el('button', w.lyrics, 'lyrics');
@@ -46,9 +77,14 @@ export function createPlayer(root, cfg, { onOpen = () => {}, onClose = () => {},
   };
   const foot = el('div', null, 'foot');
   const open = el('a', w.open, 'open'); open.href = cfg.url; open.target = '_blank'; open.rel = 'noopener';
-  const actions = el('div', null, 'actions'); actions.append(lyrics, open);
-  foot.append(el('span', w.credit, 'credit'), actions);
-  root.append(head, frame, now, note, artists, lyricsNote, foot);
+  const app = el('a', w.app, 'open'); app.href = cfg.app;
+  const preview = el('button', w.preview);
+  preview.setAttribute('aria-expanded', 'false');
+  preview.onclick = () => f ? removeFrame() : selectTrack(cfg.tracks[0]);
+  frame.hidden = true;
+  const actions = el('div', null, 'actions'); actions.append(app, open, preview);
+  foot.append(el('span', w.credit, 'credit'), lyrics);
+  root.append(head, actions, frame, now, note, el('strong', w.saved), tracks, foot, lyricsNote);
 
   const byId = new Map((cfg.tracks ?? []).map((t) => [t.id, t]));
   let on = false, f = null, timer = 0;
@@ -78,18 +114,29 @@ export function createPlayer(root, cfg, { onOpen = () => {}, onClose = () => {},
   }
   function show() {
     if (on) return; on = true;
+    root.hidden = false; root.scrollTop = 0; tracks.scrollTop = 0; onOpen();
+  }
+  function loadFrame(src, title) {
+    preview.textContent = w.hide;
+    preview.setAttribute('aria-expanded', 'true');
+    frame.hidden = false;
     f = document.createElement('iframe');
-    f.src = cfg.embed; f.title = `Spotify: ${cfg.title}`;
+    f.src = src; f.title = `Spotify: ${title}`;
     f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
     f.loading = 'eager'; f.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.replaceChildren(f);
     addEventListener('message', onMessage); timer = setInterval(draw, 250);
-    root.hidden = false; onOpen();
+  }
+  function removeFrame() {
+    preview.textContent = w.preview;
+    preview.setAttribute('aria-expanded', 'false');
+    frame.hidden = true;
+    frame.replaceChildren(); f = null; // the iframe goes, and its sound with it
+    removeEventListener('message', onMessage); clearInterval(timer); setIdle();
   }
   function hide() {
     if (!on) return; on = false;
-    frame.replaceChildren(); f = null; // the iframe goes, and its sound with it
-    removeEventListener('message', onMessage); clearInterval(timer); setIdle();
+    removeFrame();
     root.hidden = true; onClose();
   }
   close.onclick = hide;
