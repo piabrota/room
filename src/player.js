@@ -16,7 +16,7 @@
 const ORIGIN = 'https://open.spotify.com';
 
 // The cross-origin embed can return HTTP 200 with a Spotify error page.
-export function trackList(cfg) {
+export function trackList(cfg, select) {
   const list = document.createElement('ol');
   list.className = 'tracks';
   for (const track of cfg.tracks) {
@@ -28,7 +28,14 @@ export function trackList(cfg) {
     title.textContent = track.title;
     const artists = document.createElement('span');
     artists.textContent = track.artists.join(', ');
-    row.append(title, artists);
+    if (select) {
+      const button = document.createElement('button');
+      button.textContent = track.title;
+      button.onclick = () => select(track);
+      row.append(button, artists);
+    } else {
+      row.append(title, artists);
+    }
     list.append(row);
   }
   return list;
@@ -53,7 +60,12 @@ export function createPlayer(root, cfg, { onOpen = () => {}, onClose = () => {},
   const bar = el('div', null, 'bar'), fill = el('i'); bar.append(fill);
   now.append(eq, nowText, bar);
   const note = el('p', w.note, 'note');
-  const tracks = trackList(cfg);
+  const tracks = trackList(cfg, selectTrack);
+  function selectTrack(track) {
+    if (f) removeFrame();
+    loadFrame(ORIGIN + '/embed/track/' + track.id + '?theme=0', track.title);
+    root.scrollTop = 0;
+  }
   // the lyrics toggle says where the lyrics are, and never shows the lyrics themselves
   const lyricsNote = el('p', w.lyricsNote, 'lyrics-note'); lyricsNote.id = 'player-lyrics'; lyricsNote.hidden = true;
   const lyrics = el('button', w.lyrics, 'lyrics');
@@ -68,7 +80,7 @@ export function createPlayer(root, cfg, { onOpen = () => {}, onClose = () => {},
   const app = el('a', w.app, 'open'); app.href = cfg.app;
   const preview = el('button', w.preview);
   preview.setAttribute('aria-expanded', 'false');
-  preview.onclick = () => f ? removeFrame() : loadFrame();
+  preview.onclick = () => f ? removeFrame() : selectTrack(cfg.tracks[0]);
   frame.hidden = true;
   const actions = el('div', null, 'actions'); actions.append(app, open, preview);
   foot.append(el('span', w.credit, 'credit'), lyrics);
@@ -104,12 +116,12 @@ export function createPlayer(root, cfg, { onOpen = () => {}, onClose = () => {},
     if (on) return; on = true;
     root.hidden = false; root.scrollTop = 0; tracks.scrollTop = 0; onOpen();
   }
-  function loadFrame() {
+  function loadFrame(src, title) {
     preview.textContent = w.hide;
     preview.setAttribute('aria-expanded', 'true');
     frame.hidden = false;
     f = document.createElement('iframe');
-    f.src = cfg.embed; f.title = `Spotify: ${cfg.title}`;
+    f.src = src; f.title = `Spotify: ${title}`;
     f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
     f.loading = 'eager'; f.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.replaceChildren(f);

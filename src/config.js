@@ -236,8 +236,8 @@ export const playlist = {
   ],
   words: {
     open: 'Spotify web', app: 'Spotify app', close: 'close', artists: 'with',
-    preview: 'Try player', hide: 'Hide player', saved: 'Track list · 10 Nov 2026',
-    note: 'If Spotify says “Page not found”, try the app with an account that has access. The saved track list is available here.',
+    preview: 'First track', hide: 'Hide player', saved: 'Track list · 10 Nov 2026',
+    note: 'Choose a track below to open it in Spotify. The full playlist may be unavailable.',
     credit: 'Music played by Spotify; each track names its artists. No audio is copied into this room.',
     // the lyrics toggle: the room shows no lyrics (they are their writers', and Spotify is the one
     // licensed to show them), so it says where they are

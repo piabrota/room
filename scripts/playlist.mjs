@@ -27,8 +27,11 @@ try {
     const toggle = panel.locator('.actions button');
     await toggle.click();
     await page.frameLocator('#player iframe').getByText('Page not found').waitFor();
-    assert.deepEqual(requests, [playlist.embed]);
+    assert.deepEqual(requests, ['https://open.spotify.com/embed/track/' + playlist.tracks[0].id + '?theme=0']);
     assert.ok(await panel.locator('.tracks').isVisible());
+    await panel.locator('.tracks button').nth(1).click();
+    assert.equal(await panel.locator('iframe').count(), 1);
+    assert.equal(await panel.locator('iframe').getAttribute('src'), 'https://open.spotify.com/embed/track/' + playlist.tracks[1].id + '?theme=0');
     await toggle.click();
     assert.equal(await panel.locator('iframe').count(), 0);
     await toggle.click();
