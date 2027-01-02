@@ -141,7 +141,7 @@ export const shots = {
   fabric:   { position: [-0.55, 1.5, 1.5], target: [-3.0, 1.72, 0.86], fov: 54, portrait: { position: [0.95, 1.62, 0.59], target: [-3, 1.72, 0.59], fov: 60 } }, // the projects' frames, and the universe simulator under its chart
   shelf:    { position: [-1.75, 1.55, 0.4], target: [-2.1, 1.8, -1.9], fov: 52 }, // the works with a DOI, and tyler-durden-bot's board above them
   board:    { position: [2.55, 1.8, 0.25], target: [2.55, 1.82, -2.0], fov: 50 },
-  window:   { position: [0.2, 1.62, 0.7], target: [0.2, 1.68, -2.0], fov: 56 },
+  window:   { position: [0.2, 1.62, 0.7], target: [0.2, 2.12, -2.0], fov: 56 },
   sea:      { position: [1.05, 1.62, 0.05], target: [3.35, 1.3, -0.45], fov: 50 },
   slipbox:  { position: [-1.55, 0.88, -0.3], target: [-2.2, 0.18, -0.98], fov: 46 },
   loop:     { position: [0.0, 1.6, 0.6], target: [-0.4, 1.5, 3.8], fov: 58 }, // the loop, and the door with its lock
@@ -160,15 +160,19 @@ export const ui = {
   enterHintTouch: 'tap a button below to move · drag to look around · tap things to see what they are',
 };
 
-// The mixtape and playlist button open the saved list. Only the optional
-// player creates a Spotify iframe (AGENTS.md, invariants 1 and 7).
-const playlistId = '2hsuqvhCouatM8DtmKKl7U';
+// The owner's playlist on Spotify: a mixtape on the sill, beside the
+// radio, and a button beside the radio's at the top. Either opens
+// Spotify's Embed player over the room (AGENTS.md, invariants 1 and 7):
+// an iframe made on the click and removed on close, the one thing in the
+// room that loads from another host. Its artists are credited beside it
+// and in CREDITS.md (the playlist as Spotify listed it on 10 November 2026; who it is
+// by, as the owner said that day).
 export const playlist = {
   label: 'the mixtape', hint: 'GREAT RESET, a playlist on Spotify', button: '♫ playlist',
   title: 'GREAT RESET', by: 'a playlist by Leonardo AL aracyla',
-  url: `https://open.spotify.com/playlist/${playlistId}`,
-  embed: `https://open.spotify.com/embed/playlist/${playlistId}?theme=0`,
-  app: `spotify:playlist:${playlistId}`,
+  url: 'https://open.spotify.com/playlist/2hsuqvhCouatM8DtmKKl7U',
+  app: "spotify:playlist:2hsuqvhCouatM8DtmKKl7U",
+  embed: 'https://open.spotify.com/embed/playlist/2hsuqvhCouatM8DtmKKl7U?utm_source=generator&si=9806a8eee6d94bc3',
   tape: { title: 'GREAT RESET', side: 'A · on Spotify' },
   // the tracks, as Spotify's Embed player listed them on 10 November 2026 (CREDITS.md): the
   // player names the one that plays by its id, and the room shows its title and artists
@@ -235,15 +239,14 @@ export const playlist = {
     { id: '5AKrqJ7RiOCfCaaCuxxGk0', title: 'Preciso Me Encontrar', artists: ['Cartola'] },
   ],
   words: {
-    open: 'Spotify web', app: 'Spotify app', close: 'close', artists: 'with',
-    preview: 'First track', hide: 'Hide player', saved: 'Track list · 10 Nov 2026',
-    note: 'Choose a track below to open it in Spotify. The full playlist may be unavailable.',
+    open: "Spotify web", app: "Spotify app", close: 'close', artists: 'with',
+    note: 'If the player is unavailable, open GREAT RESET in the Spotify app.',
     credit: 'Music played by Spotify; each track names its artists. No audio is copied into this room.',
     // the lyrics toggle: the room shows no lyrics (they are their writers', and Spotify is the one
     // licensed to show them), so it says where they are
     lyrics: 'lyrics', lyricsHide: 'hide lyrics',
     now: 'now playing',
-    lyricsNote: 'Spotify shows the lyrics of each song, line by line with the music, in its own app: open the Spotify app, play a track and open its lyrics under the player. The room shows none of them; they belong to the people who wrote them.',
+    lyricsNote: 'Spotify shows the lyrics of each song, line by line with the music, in its own app: "open in Spotify", play a track and open its lyrics under the player. The room shows none of them; they belong to the people who wrote them.',
   },
 };
 // every artist of the playlist, once, in the order they first play: named beside the player
@@ -999,7 +1002,7 @@ export const reading = {
     { label: 'piabrota.art', handle: 'piabrota.art', url: 'https://piabrota.art' },
     { label: newsletter.on, handle: newsletter.name, url: newsletter.url },
     { label: 'Goodreads', handle: goodreads.handle, url: goodreads.url },
-    { label: 'Spotify', handle: playlist.title, url: '#/mixtape' },
+    { label: 'Spotify', handle: 'the playlist', url: playlist.url },
   ],
   subscribe: { line: 'New posts come out in an RSS feed. Add it to your reader:', feedLabel: 'feed.xml', letterLine: `or by email, on ${newsletter.on}:`, letter: newsletter, mailLine: 'or write to' },
   back: 'all posts', empty: 'no posts yet',
