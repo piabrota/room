@@ -15,10 +15,11 @@ brass plate on the wall, and the credits of the LOFI page (`AGENTS.md`, invarian
 ## The playlist
 
 The mixtape on the sill and the ♫ playlist button open **GREAT RESET**, a playlist by
-Leonardo AL aracyla (the owner, 10 November 2026) on [Spotify](https://open.spotify.com/playlist/2hsuqvhCouatM8DtmKKl7U). The saved track list opens first. Visitors can request
+Leonardo AL aracyla (the owner, 10 November 2026) on [Spotify](https://open.spotify.com/playlist/2hsuqvhCouatM8DtmKKl7U), in
 Spotify's Embed player (`src/player.js`; `AGENTS.md`, invariants 1 and 7). The music belongs
 to its artists and their labels. It is streamed by Spotify, under Spotify's terms, and no
-audio, cover or logo of it is copied into this repository. Spotify controls availability and playback.
+audio, cover or logo of it is copied into this repository. Without a Spotify login in the
+browser, Spotify plays 30-second previews.
 
 The tracks, as Spotify's Embed player listed them on 10 November 2026 at 20:12 UTC:
 
